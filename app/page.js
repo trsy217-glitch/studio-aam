@@ -5,6 +5,7 @@ import Approach from "@/components/Approach";
 import Portfolio from "@/components/Portfolio";
 import FilmPortfolio from "@/components/FilmPortfolio";
 import ShowroomThreeD from "@/components/ShowroomThreeD";
+import TrendsTeaser from "@/components/TrendsTeaser";
 import Planner from "@/components/Planner";
 import AiMarketingLab from "@/components/AiMarketingLab";
 import Process from "@/components/Process";
@@ -25,6 +26,7 @@ export default function Page() {
       <Planner />
       <AiMarketingLab />
       <Process />
+      <TrendsTeaser />
       <Contact />
       <Footer />
       <FloatingPlanner />

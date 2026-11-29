@@ -9,7 +9,7 @@ export default function Footer() {
           주소 경기도 김포시 김포한강10로133번길 107, 디원시티 시그니처 지식산업센터 9층 952호 (구래동)
           <br />
           문의 hello@studio-aam.com<br />
-          <a href="/privacy">개인정보처리방침</a>
+          <a href="/trends">트렌드 소식</a> · <a href="/privacy">개인정보처리방침</a>
         </div>
         <p style={{ marginTop: 28, opacity: .7 }}>© {new Date().getFullYear()} 얼어바웃마케팅</p>
       </div>
