@@ -8,7 +8,7 @@ export default function ShowroomThreeD() {
           <p className="label">3D Virtual Showroom</p>
           <h2>3D 가상쇼룸</h2>
           <p>
-            매장을 그대로 옮긴 3D 공간 다섯 곳입니다. 링크를 누르면 설치 없이 브라우저에서 바로 열립니다.
+            매장을 그대로 옮긴 3D 공간 여덟 곳입니다. 링크를 누르면 설치 없이 브라우저에서 바로 열립니다.
           </p>
         </div>
 

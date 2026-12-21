@@ -1256,7 +1256,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   justify-content: center;
   gap: 20px;
 }
-/* 다섯 장이 4+1로 어색하게 남지 않도록, 한 줄에 3장씩 두고 남은 줄은 가운데 정렬한다 */
+/* 카드 목록이 남는 줄에서도 어색하지 않도록, 한 줄에 3장씩 두고 남은 줄은 가운데 정렬한다 */
 .showroom-grid .showroom-card {
   flex: 1 1 280px;
   max-width: 360px;
