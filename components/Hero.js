@@ -16,9 +16,9 @@ export default function Hero() {
       <div className="hero-center">
         <h1 className="hero-headline">
           <span className="hero-main">
-            웹·앱 · 3D 쇼룸 · 영상
+            웹·앱 · 3D 쇼룸 · 영상제작
             <br />
-            AI 직원 · 대만 마케팅
+            AI 직원
           </span>
         </h1>
 

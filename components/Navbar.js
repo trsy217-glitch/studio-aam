@@ -4,12 +4,12 @@ import { usePathname } from "next/navigation";
 
 // 상단 메뉴는 스크롤 앵커가 아니라 "탭"이다. 홈(/)에서는 해시(#portfolio 등)로 뷰를 전환하고,
 // 다른 페이지(/trends 등)에서는 /#탭 으로 이동해 홈의 해당 탭을 연다.
+// 상단 탭은 5개만 둔다: 홈 · 포트폴리오 · AAM 방식 · 진행순서 · 트렌드 소식
+// (이야기·AI 기획실은 상단 메뉴에서 제외, AI 마케팅 체험은 푸터 사업자 정보 영역의 링크로 이동)
 const TABS = [
+  { key: "home", label: "홈" },
   { key: "portfolio", label: "포트폴리오" },
-  { key: "story", label: "이야기" },
   { key: "method", label: "AAM 방식" },
-  { key: "planner", label: "AI 기획실" },
-  { key: "ai-lab", label: "AI 마케팅 체험" },
   { key: "process", label: "진행순서" },
 ];
 
