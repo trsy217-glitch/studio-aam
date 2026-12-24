@@ -68,16 +68,16 @@ export default function Narration() {
         const dist = Math.abs(lineCenter - screenCenter);
 
         let scale = 1;
-        let color = '#333';
-        let opacity = 0.15;
+        let color = '#a7a2bd';
+        let opacity = 0.28;
 
         // 중앙 영역을 넉넉히 잡음 (거대한 글씨에 맞춤)
         if (dist < 280) {
           scale = 2;         
-          color = '#0055ff'; 
+          color = '#5B9BFF'; 
           opacity = 1;       
         } else if (dist < 500) {
-          opacity = 0.5;
+          opacity = 0.62;
         }
 
         lineNode.style.transform = `scale(${scale})`;
@@ -115,7 +115,7 @@ export default function Narration() {
         alignItems: 'center', 
         justifyContent: 'center',
         overflow: 'hidden',
-        background: '#fdfbf7', 
+        background: '#000000', 
         perspective: '1000px', 
         position: 'relative'
       }}
@@ -147,18 +147,13 @@ export default function Narration() {
             
             /* CSS 3D 입체 폰트(두께감) */
             text-shadow: 
-              0 1px 0 #ccc, 
-              0 2px 0 #c9c9c9, 
-              0 3px 0 #bbb, 
-              0 4px 0 #b9b9b9, 
-              0 5px 0 #aaa, 
-              0 6px 1px rgba(0,0,0,.1), 
-              0 0 5px rgba(0,0,0,.1), 
-              0 1px 3px rgba(0,0,0,.3), 
-              0 3px 5px rgba(0,0,0,.2), 
-              0 5px 10px rgba(0,0,0,.25), 
-              0 10px 10px rgba(0,0,0,.2), 
-              0 20px 20px rgba(0,0,0,.15);
+              0 1px 0 #1d2233, 
+              0 2px 0 #1a1f2e, 
+              0 3px 0 #171b28, 
+              0 4px 0 #141822, 
+              0 5px 0 #11141d, 
+              0 0 24px rgba(91,155,255,.28), 
+              0 8px 30px rgba(0,0,0,.6);
           }
           .text-empty {
             height: 8rem; /* 문단 간 여백도 더 넓게 */

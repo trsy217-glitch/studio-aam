@@ -2,41 +2,120 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const LINKS = [
-  { href: "#portfolio", label: "포트폴리오" },
-  { href: "#film", label: "이야기" },
-  { href: "#method", label: "AAM 방식" },
-  { href: "#planner", label: "AI 기획실" },
-  { href: "#ai-lab", label: "AI 마케팅 체험" },
-  { href: "#process", label: "진행순서" },
-  { href: "/trends", label: "트렌드 소식" },
+// 상단 메뉴는 스크롤 앵커가 아니라 "탭"이다. 홈(/)에서는 해시(#portfolio 등)로 뷰를 전환하고,
+// 다른 페이지(/trends 등)에서는 /#탭 으로 이동해 홈의 해당 탭을 연다.
+const TABS = [
+  { key: "portfolio", label: "포트폴리오" },
+  { key: "story", label: "이야기" },
+  { key: "method", label: "AAM 방식" },
+  { key: "planner", label: "AI 기획실" },
+  { key: "ai-lab", label: "AI 마케팅 체험" },
+  { key: "process", label: "진행순서" },
 ];
 
+const HASH_TO_TAB = {
+  portfolio: "portfolio",
+  "portfolio-showcase": "portfolio",
+  "showroom-3d": "portfolio",
+  "film-portfolio": "portfolio",
+  story: "story",
+  film: "story",
+  method: "method",
+  planner: "planner",
+  "ai-lab": "ai-lab",
+  process: "process",
+  inquiry: "inquiry",
+  contact: "inquiry",
+};
+
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/" || pathname === "";
-  // 하위 페이지에서는 앵커 링크가 홈 섹션으로 돌아가도록 앞에 "/"를 붙인다.
-  const resolve = (href) => (href.startsWith("#") && !isHome ? `/${href}` : href);
+  const isTrends = Boolean(pathname && pathname.startsWith("/trends"));
+  const [hash, setHash] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const sync = () => setHash(window.location.hash.replace(/^#/, ""));
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
+
+  // 탭을 옮기면 모바일 메뉴는 자동으로 닫는다.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const activeTab = isTrends ? "trends" : isHome ? HASH_TO_TAB[hash] || "home" : "";
+  const hrefFor = (key) => (isHome ? `#${key}` : `/#${key}`);
+
+  const items = [...TABS, { key: "trends", label: "트렌드 소식", isPage: true }];
 
   return (
-    <header className="nav-header" style={scrolled ? {} : { background: "transparent", boxShadow: "none" }}>
+    <header className={`nav-header${open ? " open" : ""}`}>
       <div className="nav-inner">
-        <a className="nav-logo" href={isHome ? "#" : "/"}>
+        <a className="nav-logo" href={isHome ? "#home" : "/"} onClick={() => setOpen(false)}>
           AAM STUDIO
         </a>
-        <nav className="nav-links">
-          {LINKS.map((l) => (
-            <a key={l.href} href={resolve(l.href)}>{l.label}</a>
-          ))}
+
+        <nav className="nav-links" aria-label="주요 메뉴">
+          {items.map((it) => {
+            const active = activeTab === it.key;
+            return (
+              <a
+                key={it.key}
+                href={it.isPage ? "/trends" : hrefFor(it.key)}
+                className={active ? "active" : undefined}
+                aria-current={active ? "page" : undefined}
+              >
+                {it.label}
+              </a>
+            );
+          })}
         </nav>
+
+        <button
+          type="button"
+          className="nav-burger"
+          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+          aria-expanded={open}
+          aria-controls="nav-drawer"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
+
+      {open && (
+        <nav className="nav-drawer" id="nav-drawer" aria-label="모바일 메뉴">
+          {items.map((it) => {
+            const active = activeTab === it.key;
+            return (
+              <a
+                key={it.key}
+                href={it.isPage ? "/trends" : hrefFor(it.key)}
+                className={`nav-drawer-link${active ? " active" : ""}`}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {it.label}
+              </a>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 }
