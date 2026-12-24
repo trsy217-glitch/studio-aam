@@ -36,9 +36,6 @@ export default function Navbar() {
             <a key={l.href} href={resolve(l.href)}>{l.label}</a>
           ))}
         </nav>
-        <a className="nav-cta" href={resolve("#planner")}>
-          7분 AI 기획실
-        </a>
       </div>
     </header>
   );
