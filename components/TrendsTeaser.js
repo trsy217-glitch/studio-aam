@@ -5,7 +5,7 @@ export default function TrendsTeaser() {
 
   return (
     <section className="section trends-teaser" id="trends-preview">
-      <div className="wrap">
+      <div className="wrap wide">
         <div className="section-head">
           <p className="label">Trend Letter</p>
           <h2>요즘 숫자로 확인한 것들</h2>

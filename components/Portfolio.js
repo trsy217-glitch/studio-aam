@@ -89,7 +89,7 @@ export default function Portfolio() {
     <section className="section portfolio-section" id="portfolio" style={{ paddingTop: 0 }}>
       <PortfolioCorridor items={corridorItems} onOpen={setOpen} />
 
-      <div className="wrap" style={{ marginTop: "4.5rem" }}>
+      <div className="wrap wide" style={{ marginTop: "4.5rem" }}>
         <div className="section-head">
           <p className="label">Selected Works</p>
           <h2>이미 만들어 온 것들</h2>

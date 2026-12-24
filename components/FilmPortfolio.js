@@ -43,7 +43,7 @@ export default function FilmPortfolio() {
 
   return (
     <section className="section film-section" id="film-portfolio">
-      <div className="wrap">
+      <div className="wrap wide">
         <div className="section-head">
           <p className="label">Video Production</p>
           <h2>영상제작 포트폴리오</h2>

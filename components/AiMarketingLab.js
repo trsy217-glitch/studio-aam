@@ -21,7 +21,7 @@ const MODES = [
 export default function AiMarketingLab() {
   return (
     <section className="section lab" id="ai-lab">
-      <div className="wrap">
+      <div className="wrap wide">
         <div className="section-head lab-head">
           <p className="label">AI Marketing Lab</p>
           <h2>AI 마케팅 자동화, 직접 써보세요</h2>

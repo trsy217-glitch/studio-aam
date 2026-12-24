@@ -3,7 +3,7 @@ import { SHOWROOMS } from "@/lib/showrooms";
 export default function ShowroomThreeD() {
   return (
     <section className="section showroom-section" id="showroom-3d">
-      <div className="wrap">
+      <div className="wrap wide">
         <div className="section-head">
           <p className="label">3D Virtual Showroom</p>
           <h2>3D 가상쇼룸</h2>
