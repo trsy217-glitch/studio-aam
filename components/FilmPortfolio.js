@@ -93,15 +93,6 @@ export default function FilmPortfolio() {
           </div>
 
           <div className="film-side">
-            <p className="film-kicker">Director · DP · Editor</p>
-            <h3>고혁주 (Ian Ko)</h3>
-            <p className="film-desc">
-              대만 타이베이에서 뮤직비디오·라이브 무대·브랜드 필름을 만드는 영상 감독입니다. 촬영감독으로
-              참여한 《malice in eyes》가 2026 金電光 뮤직비디오 공모전 본선에 올랐고, 한국 채널
-              〈OUMU〉 대만 현장 시리즈는 연출과 촬영을 함께 맡았습니다. 13편의 작품을 한 페이지에
-              모아 두었습니다.
-            </p>
-
             <ul className="film-list">
               {WORKS.map((w, i) => (
                 <li key={w.id}>
