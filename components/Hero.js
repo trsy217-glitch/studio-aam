@@ -1,3 +1,5 @@
+import InquiryModal from "./InquiryModal";
+
 export default function Hero() {
   return (
     <section className="hero" id="hero">
@@ -24,8 +26,8 @@ export default function Hero() {
         </h1>
 
         <div className="hero-actions">
-          <a className="btn" href="#portfolio">작업물 바로 보기</a>
-          <a className="btn ghost dark" href="#planner">7분 만에 내 브랜드 기획받기</a>
+          <a className="btn" href="#portfolio">포트폴리오</a>
+          <InquiryModal className="btn ghost dark">제작 문의상담</InquiryModal>
         </div>
       </div>
 

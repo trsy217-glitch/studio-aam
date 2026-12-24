@@ -2007,3 +2007,118 @@ ul { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 700px) {
   .table-hint { display: block; }
 }
+
+/* ── 제작 문의상담 모달 ─────────────────── */
+.modal.inq-modal { max-width: 580px; padding: 36px 34px 30px; text-align: left; color: var(--ink); }
+.modal.inq-modal h3 { font-size: 26px; margin-bottom: 8px; }
+@media (max-width: 600px) {
+  .modal.inq-modal { padding: 26px 18px 22px; }
+  .modal.inq-modal h3 { font-size: 23px; }
+}
+.inq-lead { font-size: 15px; color: var(--ink-muted); line-height: 1.65; margin-bottom: 22px; }
+.inq-lead strong { color: var(--lavender); font-weight: 600; }
+.inq-field { margin-bottom: 16px; }
+.inq-field label,
+.inq-field .inq-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.inq-field .req { color: var(--lavender); }
+.inq-field .opt { font-weight: 400; font-size: 12.5px; color: var(--ink-muted); margin-left: 4px; }
+.inq-field input[type="text"],
+.inq-field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.inq-field textarea { resize: vertical; min-height: 104px; }
+.inq-field input::placeholder,
+.inq-field textarea::placeholder { color: rgba(107,101,96,.55); }
+.inq-field input:focus,
+.inq-field textarea:focus {
+  border-color: var(--lavender);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124,92,224,.12);
+}
+.inq-field input[aria-invalid="true"] { border-color: #d0574a; }
+.inq-error { color: #b4451f; font-size: 13px; margin: 6px 0 0; }
+.inq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.inq-chip {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.inq-chip:hover { border-color: var(--lavender); color: var(--lavender); }
+.inq-chip.on {
+  background: var(--lavender-soft);
+  border-color: var(--lavender);
+  color: var(--lavender);
+  font-weight: 600;
+}
+.inq-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.inq-actions .btn { flex: 1 1 140px; padding: 14px 20px; }
+.inq-submit { background: var(--lavender); }
+.inq-actions .btn.ghost { background: transparent; color: var(--ink-muted); border-color: var(--line); }
+.inq-actions .btn.ghost:hover { background: var(--ivory); color: var(--ink); }
+.inq-note { font-size: 12.5px; color: var(--ink-muted); margin: 14px 0 0; line-height: 1.6; }
+.inq-done { text-align: center; padding-top: 6px; }
+.inq-check {
+  width: 52px; height: 52px;
+  margin: 4px auto 14px;
+  border-radius: 50%;
+  background: var(--lavender-soft);
+  color: var(--lavender);
+  border: 1px solid var(--lavender-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700;
+}
+.inq-done .inq-lead { margin-bottom: 16px; }
+.inq-preview,
+.inq-fallback {
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  max-height: 230px;
+  overflow-y: auto;
+  width: 100%;
+}
+.inq-fallback { display: block; font: inherit; font-size: 15px; resize: none; }
+.inq-back {
+  margin-top: 16px;
+  background: none;
+  border: 0;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inq-back:hover { color: var(--lavender); }
