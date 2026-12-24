@@ -55,11 +55,7 @@ export default function PortfolioCorridor({ items }) {
     <div className="corr" id="portfolio-showcase">
       <div className="corr-copy">
         <p className="corr-label">Selected Works · 2026</p>
-        <h2>
-          우리가 만들어 온
-          <br />
-          브랜드 경험들.
-        </h2>
+        <h2>포트폴리오</h2>
         <p className="corr-sub">
           화려한 디자인을 넘어서, 브랜드의 진짜 ‘이야기’가 사람들에게 닿도록 만든 작업물입니다.
         </p>
