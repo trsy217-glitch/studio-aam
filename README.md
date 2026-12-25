@@ -28,6 +28,21 @@ http://localhost:3000 이 열린다.
 RLS를 켜두었고 정책을 만들지 않았다. 익명 키로는 아무도 상담 내용을 읽을 수 없고,
 쓰기는 서버 라우트에서만 일어난다. **의도된 설정이니 정책을 함부로 추가하지 말 것.**
 
+### 2-1. 웹 제작문의 상담 (문의 · 답변 + 관리자 모드)
+
+홈 > **제작문의 상담** 탭(`#inquiry`)은 ① 문의 작성 ② 문의·답변 현황(공개 문의·비밀글 열람) ③ 관리자 모드(답변 작성/수정/삭제, 답변 대기 ↔ 답변 완료)로 되어 있다.
+저장소는 위 Supabase를 그대로 쓴다 (`inquiries` 테이블 — `supabase/schema.sql`을 다시 실행해 만들 것).
+관리자 로그인 비밀번호는 **소스코드가 아니라 환경변수**로만 넣는다.
+
+| 환경변수 | 필수 | 설명 |
+|---|---|---|
+| `INQUIRY_ADMIN_PASSWORD` | 관리자 모드에 필요 | 관리자 로그인 비밀번호. 비어 있으면 관리자 모드는 “설정 필요” 안내만 보인다 |
+| `INQUIRY_SESSION_SECRET` | 선택 | 관리자 세션 쿠키 서명용 비밀값(16자 이상 권장). 비우면 비밀번호로 서명 |
+| `NEXT_PUBLIC_SUPABASE_URL` · `SUPABASE_SERVICE_ROLE_KEY` | 문의 저장에 필요 | 위 Supabase 설정. 없으면 저장소 연결 전 안내가 뜨고 문의 접수 버튼이 잠긴다 |
+
+API: `app/api/inquiries` (GET 목록 · POST 등록), `app/api/inquiries/[id]/unlock` (비밀글 비밀번호 확인),
+`app/api/inquiries/admin/session` (로그인/로그아웃), `app/api/inquiries/admin` (전체 목록), `app/api/inquiries/admin/[id]` (답변 저장 · 삭제).
+
 ## 3. Vercel 배포
 
 GitHub에 올리고 Vercel에서 Import → 환경변수 5개를 그대로 입력 → Deploy.

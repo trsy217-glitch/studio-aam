@@ -1,3 +1,5 @@
+import { KAKAO_CHANNEL_URL } from "@/lib/links";
+
 export default function Contact() {
   return (
     <section className="section contact" id="contact">
@@ -13,9 +15,9 @@ export default function Contact() {
           <a
             className="btn ghost"
             style={{ color: "#fff", borderColor: "rgba(255,255,255,.6)" }}
-            href="http://pf.kakao.com/_axaUrX/chat"
+            href={KAKAO_CHANNEL_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             카카오톡 상담
           </a>

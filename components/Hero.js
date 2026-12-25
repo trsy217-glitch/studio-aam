@@ -1,5 +1,3 @@
-import { KAKAO_CHANNEL_URL } from "@/lib/links";
-
 export default function Hero() {
   return (
     <section className="hero" id="hero">
@@ -26,9 +24,7 @@ export default function Hero() {
 
         <div className="hero-actions">
           <a className="btn" href="#portfolio">포트폴리오</a>
-          <a className="btn ghost dark" href={KAKAO_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
-            제작 문의상담
-          </a>
+          <a className="btn ghost dark" href="#inquiry">제작 문의상담</a>
         </div>
       </div>
 
