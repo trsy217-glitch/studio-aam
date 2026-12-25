@@ -5,8 +5,6 @@ import Hero from "@/components/Hero";
 import Narration from "@/components/Narration";
 import Approach from "@/components/Approach";
 import Portfolio from "@/components/Portfolio";
-import FilmPortfolio from "@/components/FilmPortfolio";
-import ShowroomThreeD from "@/components/ShowroomThreeD";
 import Planner from "@/components/Planner";
 import AiMarketingLab from "@/components/AiMarketingLab";
 import Process from "@/components/Process";
@@ -24,6 +22,7 @@ const HASH_TO_TAB = {
   portfolio: "portfolio",
   "portfolio-showcase": "portfolio",
   "showroom-3d": "portfolio",
+  "website-portfolio": "portfolio",
   "film-portfolio": "portfolio",
   story: "story",
   film: "story",
@@ -61,8 +60,6 @@ export default function Page() {
       {tab === "portfolio" && (
         <div className="tab-view">
           <Portfolio />
-          <ShowroomThreeD />
-          <FilmPortfolio />
         </div>
       )}
 
