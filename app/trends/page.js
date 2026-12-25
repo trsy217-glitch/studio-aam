@@ -116,8 +116,8 @@ export default function TrendsPage() {
               다루었으면 하는 주제가 있으면 알려 주세요. 3D 쇼룸·AI 검색·AI 마케팅 중 더 깊이
               파고들 주제를 정해 다음 호로 준비합니다.
             </p>
-            <a className="btn small" href="/#planner">
-              7분 AI 기획실
+            <a className="btn small" href="/#inquiry">
+              제작 문의상담
             </a>
           </div>
         </div>

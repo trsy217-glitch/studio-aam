@@ -213,7 +213,7 @@ export default async function TrendDetailPage({ params }) {
                 ))}
               </ol>
               <div className="toc-cta">
-                <a href="/#planner">우리 브랜드에 적용하기 →</a>
+                <a href="/#inquiry">우리 브랜드에 적용하기 →</a>
               </div>
             </aside>
 
@@ -302,8 +302,8 @@ export default async function TrendDetailPage({ params }) {
                   검색·마케팅 예산 중 어디부터 손대면 좋을지 함께 정리해 드립니다.
                 </p>
                 <div className="actions">
-                  <a className="btn" href="/#planner">
-                    7분 AI 기획실 시작
+                  <a className="btn" href="/#inquiry">
+                    제작 문의상담
                   </a>
                   <a
                     className="btn ghost dark"

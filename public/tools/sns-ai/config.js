@@ -71,7 +71,7 @@ window.SITE_CONFIG = {
     text: '© AAM Studio · SNS AI 마케팅 자동화',
     links: [
       { label: 'AAM Studio 홈', url: '/' },
-      { label: '7분 AI 기획실', url: '/#planner' },
+      { label: '제작 문의상담', url: '/#inquiry' },
       { label: '카카오톡 상담', url: 'http://pf.kakao.com/_axaUrX/chat' },
     ],
   },

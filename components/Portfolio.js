@@ -83,30 +83,34 @@ export default function Portfolio() {
 
   return (
     <div className="portfolio-tab" id="portfolio">
+      {/* 1화면: 3D 회랑 (포트폴리오 소개 + 14점) */}
       <PortfolioCorridor items={ALL_WORKS} onOpen={openWorkFromCorridor} />
 
-      {PORTFOLIO_SECTIONS.map((sec) => (
-        <section className="pf-section" id={sec.id} key={sec.key}>
-          <div className="wrap wide pf-top">
-            <div className="section-head">
-              <p className="label">{sec.label}</p>
-              <h2>{sec.title}</h2>
-              <p>{sec.desc}</p>
+      {/* 2화면: 웹사이트 1줄 마퀴 + 3D 쇼룸 1줄 마퀴 — PC에서는 이 두 줄과 푸터가 한 화면에 함께 들어간다 */}
+      <div className="pf-works" id="portfolio-works">
+        {PORTFOLIO_SECTIONS.map((sec) => (
+          <section className="pf-section" id={sec.id} key={sec.key}>
+            <div className="wrap wide pf-top">
+              <div className="section-head">
+                <p className="label">{sec.label}</p>
+                <h2>{sec.title}</h2>
+                <p>{sec.desc}</p>
+              </div>
+              <button
+                type="button"
+                className="btn small ghost pf-more"
+                onClick={() => openList(sec.key)}
+                aria-label={`${sec.title} 전체 ${sec.items.length}개 자세히보기`}
+              >
+                자세히보기
+                <span className="pf-more-count">{sec.items.length}</span>→
+              </button>
             </div>
-            <button
-              type="button"
-              className="btn small ghost pf-more"
-              onClick={() => openList(sec.key)}
-              aria-label={`${sec.title} 전체 ${sec.items.length}개 자세히보기`}
-            >
-              자세히보기
-              <span className="pf-more-count">{sec.items.length}</span>→
-            </button>
-          </div>
 
-          <MarqueeRow items={sec.items} hoverText={sec.hoverText} onOpen={openWorkFromMarquee} />
-        </section>
-      ))}
+            <MarqueeRow items={sec.items} hoverText={sec.hoverText} onOpen={openWorkFromMarquee} />
+          </section>
+        ))}
+      </div>
 
       <PortfolioModal
         modal={modal}
