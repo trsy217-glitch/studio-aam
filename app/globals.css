@@ -883,6 +883,8 @@ ul { list-style: none; padding: 0; margin: 0; }
 .footer { background: #000000; color: #9a97ab; font-size: 14px; padding: 56px 0 72px; border-top: 1px solid var(--line); }
 .footer strong { color: #fff; font-family: var(--font-brand); font-size: 19px; display: block; margin-bottom: 18px; }
 .footer .biz { line-height: 2; }
+.footer .biz-line { display: block; }
+.footer .footer-copy { margin: 28px 0 1.1em; opacity: .7; }
 .footer a { color: #cbc8da; text-decoration: none; }
 .footer a:hover { color: #fff; }
 
@@ -2565,3 +2567,146 @@ html, body { background: #000000; }
 .pfm-more-row { margin-top: 20px; display: flex; justify-content: center; }
 .pfm-more-row .btn.small.ghost { color: #e6e3f0; border-color: rgba(255, 255, 255, .35); background: transparent; }
 .pfm-more-row .btn.small.ghost:hover { background: rgba(255, 255, 255, .08); }
+
+/* ══════════════════════════════════════════
+   v11 (2026-12-25): PC 한 화면(무스크롤) 최적화
+   - 1440×900 기준: 상단 흰 헤더(65px) + 탭 본문 + 슬림 푸터가 100vh 안에 모두 들어온다.
+   - 모바일(<1024px)은 기존 레이아웃 그대로 — 아래 규칙은 데스크톱 미디어 쿼리 안에서만 적용한다.
+   ══════════════════════════════════════════ */
+@media (min-width: 1024px) {
+  /* 상단 흰 헤더: 80 → 64px 슬림, 탭 본문은 그만큼 위로 */
+  .nav-inner { height: 64px; }
+  .tab-view { padding-top: 65px; }
+  .trends-page, .article-page { padding-top: 65px; }
+  .hero { margin-top: 64px; min-height: calc(100vh - 64px); }
+
+  /* 탭 화면을 100vh 세로 flex로: 본문이 남은 높이를 채우고 푸터는 화면 맨 아래에 붙는다 */
+  .home-main { display: flex; flex-direction: column; min-height: 100vh; }
+  .home-main > .tab-view { flex: 1 0 auto; display: flex; flex-direction: column; }
+
+  /* 슬림 푸터 — 브랜드·저작권 왼쪽, 사업자 정보·링크 오른쪽 한 덩어리 (정보는 그대로 유지) */
+  .home-main .footer { padding: 11px 0 12px; font-size: 12px; }
+  .home-main .footer .footer-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 22px;
+    max-width: none; padding-left: clamp(24px, 3.3vw, 48px); padding-right: 172px; /* 우하단 플로팅 버튼 자리 비움 */
+  }
+  .home-main .footer .footer-brand { display: flex; align-items: baseline; gap: 12px; flex: 0 0 auto; white-space: nowrap; }
+  .home-main .footer strong { display: inline; margin: 0; font-size: 17px; }
+  .home-main .footer .footer-copy { margin: 0; font-size: 11.5px; opacity: .65; }
+  .home-main .footer .biz { flex: 1 1 auto; min-width: 0; font-size: 10.8px; line-height: 1.55; text-align: right; }
+  .home-main .footer .biz-line { display: inline; }
+  .home-main .footer .biz-line + .biz-line::before { content: " · "; opacity: .55; }
+  .home-main .footer .biz-links { white-space: nowrap; }
+
+  /* ── AAM 방식 ── */
+  .home-main.tab-method .tab-view > #method.section { padding: 14px 0; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .tab-method #method .method-head { max-width: none; margin-bottom: 20px; }
+  .tab-method #method .section-head .label { font-size: 11.5px; margin-bottom: 4px; }
+  .tab-method #method .section-head h2 { font-size: 31px; margin-bottom: 6px; }
+  .tab-method #method .section-head p { font-size: 14.5px; line-height: 1.65; }
+  .tab-method .steps { gap: 24px; }
+  .tab-method .step { padding-top: 15px; }
+  .tab-method .mb-panel { aspect-ratio: auto; height: clamp(180px, 28vh, 268px); margin-bottom: 12px; border-radius: 16px; }
+  .tab-method .step .mb-hook { left: 18px; right: 18px; bottom: 14px; font-size: 17px; }
+  .tab-method .step .mb-hook::before { margin-bottom: 7px; }
+  .tab-method .step .n { font-size: 12px; margin-bottom: 4px; }
+  .tab-method .step h3 { font-size: 19px; margin-bottom: 5px; }
+  .tab-method .step p { font-size: 14.5px; line-height: 1.6; }
+  .tab-method .scope-chips { margin-top: 18px; gap: 7px; }
+  .tab-method .scope-chips span { font-size: 12.5px; padding: 5px 12px; }
+  .tab-method .flow-note { margin-top: 14px; font-size: 20px; }
+  .tab-method .flow-note span { display: inline; margin-top: 0; margin-left: 10px; font-size: 13.5px; }
+
+  /* ── 진행순서 ── */
+  .home-main.tab-process .tab-view > #process.section { padding: 14px 0; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .tab-process #process .section-head { max-width: none; margin-bottom: 14px; }
+  .tab-process #process .section-head .label { font-size: 11.5px; margin-bottom: 4px; }
+  .tab-process #process .section-head h2 { font-size: 31px; margin-bottom: 6px; }
+  .tab-process #process .section-head p { font-size: 14.5px; }
+  .tab-process .phase { grid-template-columns: 74px 1.1fr 1fr; gap: 20px; padding: clamp(9px, 2.1vh, 19px) 0; }
+  .tab-process .phase .num { font-size: 13.5px; }
+  .tab-process .phase h3 { font-size: 19px; }
+  .tab-process .phase .ours { font-size: 14.5px; line-height: 1.6; margin-top: 3px; }
+  .tab-process .phase .yours { font-size: 14.5px; line-height: 1.6; }
+  .tab-process .phase .yours span { display: inline; margin-right: 8px; margin-bottom: 0; font-size: 12.5px; }
+
+  /* ── 제작문의 상담 (#inquiry 직접 진입) — 좌: 안내 / 우: 2열 컴팩트 폼 ── */
+  .home-main.tab-inquiry .tab-view > #inquiry.section { padding: 16px 0 8px; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .tab-inquiry .inq-wrap { max-width: 1140px; display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 44px; align-items: center; }
+  .tab-inquiry .inq-head { max-width: none; margin-bottom: 0; }
+  .tab-inquiry .inq-head .label { font-size: 11.5px; margin-bottom: 4px; }
+  .tab-inquiry .inq-head h2 { font-size: 34px; margin-bottom: 8px; }
+  .tab-inquiry .inq-head p { font-size: 14.5px; line-height: 1.7; }
+  .tab-inquiry .inq-card { padding: 22px 24px 16px; border-radius: 20px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; row-gap: 8px; }
+  .tab-inquiry .inq-card > .inq-field { margin-bottom: 0; grid-column: 1 / -1; }
+  .tab-inquiry .inq-card > .inq-field:nth-of-type(1),
+  .tab-inquiry .inq-card > .inq-field:nth-of-type(2) { grid-column: auto; }
+  .tab-inquiry .inq-field label, .tab-inquiry .inq-field .inq-label { margin-bottom: 4px; font-size: 13px; }
+  .tab-inquiry .inq-field input[type="text"], .tab-inquiry .inq-field textarea { padding: 9px 13px; border-radius: 10px; font-size: 14px; line-height: 1.5; }
+  .tab-inquiry .inq-field textarea { min-height: 68px; height: 68px; }
+  .tab-inquiry .inq-chip { padding: 6px 13px; font-size: 13px; }
+  .tab-inquiry .inq-actions { grid-column: 1 / -1; margin-top: 4px; }
+  .tab-inquiry .inq-actions .btn { flex: 0 0 auto; padding: 11px 30px; font-size: 14.5px; }
+  .tab-inquiry .inq-note { grid-column: 1 / -1; margin: 2px 0 0; font-size: 12px; }
+  .tab-inquiry .inq-done { grid-column: 1 / -1; }
+  .home-main.tab-inquiry .tab-view > #contact.section { padding: 12px 0 14px; }
+  .tab-inquiry #contact .wrap { display: flex; align-items: center; justify-content: center; gap: 22px; max-width: none; text-align: left; }
+  .tab-inquiry #contact h2 { font-size: 21px; margin: 0; white-space: nowrap; }
+  .tab-inquiry #contact p { margin: 0; font-size: 12.5px; line-height: 1.55; max-width: none; }
+  .tab-inquiry #contact .actions { margin: 0; flex: 0 0 auto; }
+  .tab-inquiry #contact .btn { padding: 9px 16px; font-size: 13px; }
+
+  /* ── 포트폴리오: 상단 3D 회랑(축소) + 웹사이트 1줄 마퀴 + 3D 쇼룸 1줄 마퀴 ── */
+  .tab-portfolio .portfolio-tab { padding-bottom: 0; display: flex; flex-direction: column; }
+  .tab-portfolio .corr { padding-bottom: 0; }
+  .tab-portfolio .corr-copy { padding: 8px 22px 0; display: flex; flex-direction: column; align-items: center; }
+  .tab-portfolio .corr-label { margin: 0; font-size: 10.5px; line-height: 1.5; }
+  .tab-portfolio .corr-copy h2 { margin: 0; font-size: 30px; line-height: 1.18; }
+  .tab-portfolio .corr-sub { max-width: none; font-size: 13px; line-height: 1.55; margin-top: 2px; }
+  .tab-portfolio .corr-hint { margin: 0; font-size: 11.5px; line-height: 1.5; }
+  .tab-portfolio .corr-scene { --h: 116px; --fade: 122px; height: 240px; margin-top: 2px; }
+  .tab-portfolio .corr-stage { transform: scale(.62); transform-origin: 50% 0; }
+  .tab-portfolio .corr-floor .corr-stage { transform: scaleY(-1) scale(.62); transform-origin: 50% 0; }
+  .tab-portfolio .corr-cta { bottom: 8px; }
+  .tab-portfolio .corr-cta .btn { font-size: 12.5px; padding: 8px 16px; }
+  .tab-portfolio .pf-section { padding: 8px 0 0; }
+  .tab-portfolio .pf-section + .pf-section { margin-top: 6px; padding-top: 8px; }
+  .tab-portfolio .pf-top { margin-bottom: 4px; align-items: center; flex-wrap: nowrap; }
+  .tab-portfolio .pf-top .section-head { display: flex; align-items: baseline; gap: 10px; max-width: none; }
+  .tab-portfolio .pf-top .section-head .label { margin: 0; font-size: 10.5px; letter-spacing: .14em; white-space: nowrap; }
+  .tab-portfolio .pf-top .section-head h2 { margin: 0; font-size: 20px; line-height: 1.3; white-space: nowrap; }
+  .tab-portfolio .pf-top .section-head p { font-size: 12.5px; line-height: 1.5; }
+  .tab-portfolio .pf-more { padding: 6px 13px; font-size: 12.5px; }
+  .tab-portfolio .pf-more-count { min-width: 20px; height: 20px; font-size: 11px; }
+  .tab-portfolio .pf-marquee { padding: 2px 0 4px; }
+  .tab-portfolio .pf-card { width: auto; height: clamp(112px, 15.6vh, 148px); aspect-ratio: 16 / 10; margin-right: 16px; border-radius: 12px; }
+}
+
+/* 짧은 PC 화면(1280×720 등, 높이 800px 이하): 1440×900에서 남던 여유를 줄여 최대한 한 화면 안에 */
+@media (min-width: 1024px) and (max-height: 800px) {
+  /* AAM 방식 */
+  .tab-method #method .method-head { margin-bottom: 12px; }
+  .tab-method #method .section-head h2 { font-size: 27px; }
+  .tab-method .mb-panel { height: clamp(150px, 25vh, 220px); margin-bottom: 10px; }
+  .tab-method .scope-chips { margin-top: 12px; }
+  .tab-method .flow-note { margin-top: 8px; font-size: 18px; }
+
+  /* 포트폴리오 */
+  .tab-portfolio .corr-label { display: none; }
+  .tab-portfolio .corr-copy h2 { font-size: 24px; }
+  .tab-portfolio .corr-sub { font-size: 12px; margin-top: 0; }
+  .tab-portfolio .corr-hint { display: none; }
+  .tab-portfolio .corr-scene { --h: 100px; --fade: 100px; height: 190px; }
+  .tab-portfolio .corr-stage { transform: scale(.52); }
+  .tab-portfolio .corr-floor .corr-stage { transform: scaleY(-1) scale(.52); }
+  .tab-portfolio .corr-cta { bottom: 4px; }
+  .tab-portfolio .pf-section { padding-top: 7px; }
+  .tab-portfolio .pf-section + .pf-section { margin-top: 5px; padding-top: 7px; }
+  .tab-portfolio .pf-top { margin-bottom: 2px; }
+  .tab-portfolio .pf-card { height: clamp(96px, 14vh, 124px); margin-right: 14px; }
+
+  /* 진행순서 */
+  .tab-process #process .section-head { margin-bottom: 10px; }
+  .tab-process #process .section-head h2 { font-size: 27px; }
+  .tab-process .phase { padding: 8px 0; }
+}

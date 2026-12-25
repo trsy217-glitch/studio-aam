@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { KAKAO_CHANNEL_URL } from "@/lib/links";
 
 // 상단 메뉴는 스크롤 앵커가 아니라 "탭"이다. 홈(/)에서는 해시(#portfolio 등)로 뷰를 전환하고,
 // 다른 페이지(/trends 등)에서는 /#탭 으로 이동해 홈의 해당 탭을 연다.
 // 상단 탭은 6개만 둔다: 홈 · 포트폴리오 · AAM 방식 · 진행순서 · 트렌드 소식 · 제작문의 상담
 // (이야기·AI 기획실은 상단 메뉴에서 제외, AI 마케팅 체험은 푸터 사업자 정보 영역의 링크로 이동)
+// 제작문의 상담은 내부 탭(#inquiry)이 아니라 카카오톡 채널 1:1 채팅으로 새 창에서 바로 연결한다 (2026-12-25).
 const TABS = [
   { key: "home", label: "홈" },
   { key: "portfolio", label: "포트폴리오" },
@@ -62,8 +64,9 @@ export default function Navbar() {
   const items = [
     ...TABS,
     { key: "trends", label: "트렌드 소식", isPage: true },
-    { key: "inquiry", label: "제작문의 상담" },
+    { key: "inquiry", label: "제작문의 상담", external: KAKAO_CHANNEL_URL },
   ];
+  const hrefOf = (it) => (it.isPage ? "/trends" : it.external ? it.external : hrefFor(it.key));
 
   return (
     <header className={`nav-header${open ? " open" : ""}`}>
@@ -78,7 +81,9 @@ export default function Navbar() {
             return (
               <a
                 key={it.key}
-                href={it.isPage ? "/trends" : hrefFor(it.key)}
+                href={hrefOf(it)}
+                target={it.external ? "_blank" : undefined}
+                rel={it.external ? "noopener noreferrer" : undefined}
                 className={active ? "active" : undefined}
                 aria-current={active ? "page" : undefined}
               >
@@ -109,7 +114,9 @@ export default function Navbar() {
             return (
               <a
                 key={it.key}
-                href={it.isPage ? "/trends" : hrefFor(it.key)}
+                href={hrefOf(it)}
+                target={it.external ? "_blank" : undefined}
+                rel={it.external ? "noopener noreferrer" : undefined}
                 className={`nav-drawer-link${active ? " active" : ""}`}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}

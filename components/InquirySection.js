@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useRef, useState } from "react";
 
-// 카카오톡 채널 「주식회사 얼어바웃마케팅」 1:1 채팅 (https 200 확인)
-export const KAKAO_CHANNEL_URL = "https://pf.kakao.com/_axaUrX/chat";
+// 카카오톡 채널 「주식회사 얼어바웃마케팅」 1:1 채팅 — 주소는 lib/links.js 한 곳에서 관리한다.
+import { KAKAO_CHANNEL_URL } from "@/lib/links";
+export { KAKAO_CHANNEL_URL };
 
 const INTERESTS = ["웹·앱", "3D 쇼룸", "영상", "AI 직원", "대만 마케팅", "기타"];
 
