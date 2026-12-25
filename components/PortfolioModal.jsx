@@ -5,56 +5,6 @@ import { CATEGORY_LABEL, PORTFOLIO_SECTIONS } from "@/lib/portfolio-data";
 
 const SECTION_BY_KEY = Object.fromEntries(PORTFOLIO_SECTIONS.map((s) => [s.key, s]));
 
-function FilmWork({ item, onBack }) {
-  const embedSrc = item.youtubeId
-    ? `https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0&playsinline=1`
-    : item.driveId
-      ? `https://drive.google.com/file/d/${item.driveId}/preview`
-      : null;
-  const watchUrl = item.youtubeId
-    ? `https://www.youtube.com/watch?v=${item.youtubeId}`
-    : item.driveUrl || null;
-  const watchLabel = item.youtubeId ? "유튜브에서 바로 보기 ↗" : "구글 드라이브에서 바로 보기 ↗";
-
-  return (
-    <>
-      {embedSrc && (
-        <div className="pfm-player">
-          <iframe
-            key={embedSrc}
-            src={embedSrc}
-            title={item.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
-      )}
-      <p className="pfm-label">영상 · {item.tag}</p>
-      <h3>{item.title}</h3>
-      <p className="pfm-meta">{item.meta}</p>
-      {item.desc && <p className="pfm-desc">{item.desc}</p>}
-      {item.youCanBuild && <p className="pfm-build">{item.youCanBuild}</p>}
-      <div className="pfm-actions">
-        {watchUrl && (
-          <a
-            className="btn small"
-            href={watchUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {watchLabel}
-          </a>
-        )}
-        {onBack && (
-          <button type="button" className="btn small ghost" onClick={onBack}>
-            ← 영상 전체 목록
-          </button>
-        )}
-      </div>
-    </>
-  );
-}
-
 function WebWork({ item, onBack }) {
   return (
     <>
@@ -124,7 +74,6 @@ function ShowroomWork({ item, onBack }) {
 }
 
 function WorkContent({ item, onBack }) {
-  if (item.cat === "film") return <FilmWork item={item} onBack={onBack} />;
   if (item.cat === "showroom") return <ShowroomWork item={item} onBack={onBack} />;
   return <WebWork item={item} onBack={onBack} />;
 }
@@ -138,8 +87,7 @@ function ListContent({ cat, onOpenWork }) {
       <header className="pfm-head">
         <p className="pfm-label">{section.label}</p>
         <h3>
-          {section.title} 전체 <span className="pfm-count">{section.items.length}</span>
-          {cat === "film" ? "편" : "개"}
+          {section.title} 전체 <span className="pfm-count">{section.items.length}</span>개
         </h3>
         <p className="pfm-desc">{section.desc}</p>
       </header>
@@ -151,21 +99,16 @@ function ListContent({ cat, onOpenWork }) {
             key={it.key}
             className="pfm-card"
             onClick={() => onOpenWork(it, cat)}
-            aria-label={`${it.title} ${cat === "film" ? "재생" : "자세히 보기"}`}
+            aria-label={`${it.title} 자세히 보기`}
           >
             <span className="pfm-card-thumb">
               <img src={it.img} alt="" loading="lazy" decoding="async" />
-              {cat === "film" && (
-                <span className="pfm-card-play" aria-hidden="true">
-                  ▶
-                </span>
-              )}
             </span>
             <span className="pfm-card-body">
               <strong>{it.title}</strong>
-              <em>{cat === "film" ? it.meta : it.tag}</em>
+              <em>{it.tag}</em>
               <span className="pfm-card-go">
-                {cat === "film" ? "영상 재생" : cat === "showroom" ? "쇼룸 보기" : "자세히 보기"} →
+                {cat === "showroom" ? "쇼룸 보기" : "자세히 보기"} →
               </span>
             </span>
           </button>

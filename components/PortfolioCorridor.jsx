@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 
 // 작업물 화면들이 어두운 3D 회랑을 따라 양쪽에서 중앙 지평선으로 모여들며 흐른다.
-// 두 벽 모두 전체 포트폴리오(영상·웹사이트·3D 쇼룸)를 빠짐없이 흘려보내고,
+// 두 벽 모두 전체 포트폴리오(웹사이트·3D 쇼룸)를 빠짐없이 흘려보내고,
 // 카드를 누르면 해당 작품 상세가 열린다. (바닥 반사는 장식이라 클릭되지 않는다)
 function Wall({ side, items, interactive, onOpen }) {
   const list = useMemo(() => [...items, ...items], [items]);
@@ -121,8 +121,8 @@ export default function PortfolioCorridor({ items, onOpen }) {
       </div>
 
       <div className="corr-cta">
-        <a className="btn" href="#film-portfolio" onClick={(e) => scrollToSection(e, "film-portfolio")}>
-          영상제작 포트폴리오
+        <a className="btn" href="#website-portfolio" onClick={(e) => scrollToSection(e, "website-portfolio")}>
+          웹사이트 보기
         </a>
         <a className="btn ghost dark" href="#showroom-3d" onClick={(e) => scrollToSection(e, "showroom-3d")}>
           3D 가상쇼룸 둘러보기

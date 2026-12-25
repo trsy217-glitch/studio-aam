@@ -23,7 +23,6 @@ const HASH_TO_TAB = {
   "portfolio-showcase": "portfolio",
   "showroom-3d": "portfolio",
   "website-portfolio": "portfolio",
-  "film-portfolio": "portfolio",
   story: "story",
   film: "story",
   method: "method",

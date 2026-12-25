@@ -53,11 +53,6 @@ function MarqueeRow({ items, hoverText, onOpen }) {
                 decoding="async"
                 draggable={false}
               />
-              {it.cat === "film" && (
-                <span className="pf-play" aria-hidden="true">
-                  ▶
-                </span>
-              )}
             </button>
           );
         })}
@@ -102,7 +97,7 @@ export default function Portfolio() {
               type="button"
               className="btn small ghost pf-more"
               onClick={() => openList(sec.key)}
-              aria-label={`${sec.title} 전체 ${sec.items.length}${sec.key === "film" ? "편" : "개"} 자세히보기`}
+              aria-label={`${sec.title} 전체 ${sec.items.length}개 자세히보기`}
             >
               자세히보기
               <span className="pf-more-count">{sec.items.length}</span>→
