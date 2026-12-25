@@ -996,10 +996,10 @@ ul { list-style: none; padding: 0; margin: 0; }
   height: 100%;
   display: flex;
   align-items: center;
-  animation: corr-slide 52s linear infinite;
+  animation: corr-slide calc(var(--corr-count, 19) * 2.74s) linear infinite;
   will-change: transform;
 }
-.corr-wall.right .corr-strip { animation-direction: reverse; animation-duration: 62s; }
+.corr-wall.right .corr-strip { animation-direction: reverse; animation-duration: calc(var(--corr-count, 19) * 3.26s); }
 @keyframes corr-slide {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -2400,7 +2400,7 @@ html, body { background: #000000; }
 .pf-track {
   display: flex;
   width: max-content;
-  animation: pf-slide 44s linear infinite;
+  animation: pf-slide calc(var(--pf-count, 5) * 8.8s) linear infinite;
   will-change: transform;
 }
 .pf-marquee:hover .pf-track,
@@ -2473,7 +2473,7 @@ html, body { background: #000000; }
   .pf-section + .pf-section { margin-top: 52px; padding-top: 48px; }
   .pf-top { align-items: flex-start; margin-bottom: 20px; }
   .pf-marquee::before, .pf-marquee::after { width: 22px; }
-  .pf-track { animation-duration: 34s; }
+  .pf-track { animation-duration: calc(var(--pf-count, 5) * 6.8s); }
   .pf-card { width: 284px; margin-right: 14px; border-radius: 14px; }
   .pf-card::after { display: none; }
   .pf-play { width: 46px; height: 46px; font-size: 13px; }

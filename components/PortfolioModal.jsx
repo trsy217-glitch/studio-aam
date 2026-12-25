@@ -6,31 +6,45 @@ import { CATEGORY_LABEL, PORTFOLIO_SECTIONS } from "@/lib/portfolio-data";
 const SECTION_BY_KEY = Object.fromEntries(PORTFOLIO_SECTIONS.map((s) => [s.key, s]));
 
 function FilmWork({ item, onBack }) {
+  const embedSrc = item.youtubeId
+    ? `https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0&playsinline=1`
+    : item.driveId
+      ? `https://drive.google.com/file/d/${item.driveId}/preview`
+      : null;
+  const watchUrl = item.youtubeId
+    ? `https://www.youtube.com/watch?v=${item.youtubeId}`
+    : item.driveUrl || null;
+  const watchLabel = item.youtubeId ? "유튜브에서 바로 보기 ↗" : "구글 드라이브에서 바로 보기 ↗";
+
   return (
     <>
-      <div className="pfm-player">
-        <iframe
-          key={item.youtubeId}
-          src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0&playsinline=1`}
-          title={item.title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
-      </div>
+      {embedSrc && (
+        <div className="pfm-player">
+          <iframe
+            key={embedSrc}
+            src={embedSrc}
+            title={item.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
+      )}
       <p className="pfm-label">영상 · {item.tag}</p>
       <h3>{item.title}</h3>
       <p className="pfm-meta">{item.meta}</p>
       {item.desc && <p className="pfm-desc">{item.desc}</p>}
       {item.youCanBuild && <p className="pfm-build">{item.youCanBuild}</p>}
       <div className="pfm-actions">
-        <a
-          className="btn small"
-          href={`https://www.youtube.com/watch?v=${item.youtubeId}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          유튜브에서 바로 보기 ↗
-        </a>
+        {watchUrl && (
+          <a
+            className="btn small"
+            href={watchUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {watchLabel}
+          </a>
+        )}
         {onBack && (
           <button type="button" className="btn small ghost" onClick={onBack}>
             ← 영상 전체 목록

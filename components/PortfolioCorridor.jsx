@@ -100,6 +100,7 @@ export default function PortfolioCorridor({ items, onOpen }) {
 
       <div
         className={`corr-scene${paused ? " is-paused" : ""}`}
+        style={{ "--corr-count": screens.length }}
         onTouchStart={pauseForTouch}
         onTouchEnd={resumeAfterTouch}
         onTouchCancel={resumeAfterTouch}

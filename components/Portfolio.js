@@ -32,7 +32,7 @@ function MarqueeRow({ items, hoverText, onOpen }) {
       onTouchEnd={resumeSoon}
       onTouchCancel={resumeSoon}
     >
-      <div className="pf-track">
+      <div className="pf-track" style={{ "--pf-count": items.length }}>
         {loop.map((it, i) => {
           const clone = i >= items.length;
           return (
